@@ -210,7 +210,9 @@ if de_cria:
     zona, arte = "", ""
     st.caption("Producto de cría: no se indican zona de captura ni arte de pesca.")
 else:
-    zona = st.selectbox("Zona de captura", opciones(df, "zona_captura"))
+    # En la columna de zonas hay también otros datos (nombres científicos): solo se ofrecen las zonas FAO
+    zonas = [z for z in opciones(df, "zona_captura") if z == SIN_SELECCION or normalizar(z).startswith("FAO")]
+    zona = st.selectbox("Zona de captura", zonas)
     arte = st.selectbox("Arte de pesca", opciones(df, "arte_pesca"))
 
 pais = st.selectbox("País de origen", opciones(df, "pais_origen"))
